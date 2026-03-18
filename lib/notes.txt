@@ -1,0 +1,533 @@
+1  return MaterialApp(
+    theme : ThemeData.dark(useMaterial3: true).copyWith(
+      appBarTheme: AppBarTheme(backgroundColor : Colors.amber),
+    ),  
+    // so while we use themes , then we use it in material app to apply
+    it on the complete app and we use this .copyWith thing to overWrite anything
+    like here we are overWriting appBar . 
+
+
+2. Spacing :
+ // In newer flutter versions you can use spacing between these items just by writing:
+ spacing : number(10),
+   child : Row(
+                spacing: 10,
+                children: [
+                Container(
+                  height : 90,
+                  width : 75,
+                  decoration: BoxDecoration(
+                     borderRadius: BorderRadius.circular(8),
+                           color : const Color.fromARGB(255, 91, 87, 87),
+                  ),    
+
+
+
+   const Placeholder(
+            fallbackHeight: 250, // does not matter how much height you take , if u r defining the child ,
+            then the height required by the child will be taken.
+            child : Text("Hii"),
+          ), 
+
+
+
+
+          V .V IMP. NOTE :
+          so whenever u r building an app then make sure u r making its blue print using the 
+          placeholder , so that u will get a good idea of the things.
+
+
+          Placeholder widget  : Used to define the blueprint of the widgets in app
+
+
+
+
+
+
+           body : Column(
+        children: [
+          // main card :
+          SizedBox(
+            width : double.infinity,
+            child: Card(
+              child : Column(
+                children: [
+                  Text("300°F", 
+                  style: TextStyle(
+                    fontSize: 32,
+                    fontWeight: FontWeight.bold,
+                  ),
+                  )
+                ],
+              ),
+            ),
+          ), Note : so whenever u r taking a card widget make sure to wrap it with SizedBox so that it takes
+          the full width , can wrap with container too but it provides some extra things so for width only
+          we wrap it with SizedBox.
+
+
+
+
+
+
+
+    V. imp. layout :
+            body : Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          children: [
+            // main card :
+
+            Note : so here and whenever u are making an app , u will see the space from left and right
+            side , so for that make sure u are using this padding in overall column.
+
+
+
+
+
+
+            🔸 Card
+
+Card is a Material surface.
+
+It doesn’t just paint — it needs to:
+
+know how to clip
+
+know how to draw shadow correctly
+
+know how ink splash should follow the shape
+
+know how elevation shadow should look
+
+So it needs a full ShapeBorder, not just a radius.
+
+That’s why we do:
+
+shape: RoundedRectangleBorder(
+  borderRadius: BorderRadius.circular(16),
+)
+    
+
+
+
+
+    backdropfilterWidget : it basically blurs the background of the card or container
+    and it gives a very good look .
+     child : BackdropFilter(
+                  filter : ImageFilter.blur(
+                    sigmaX: 10,
+                    sigmaY: 10, Note : Imagefilter is an abstract class which has a private constructor
+                    , we cannot make its object.
+                    imp : imagefilter has a privatised constructor that means it cannot be  the 
+                    parent  of any other class cause extended is not allowed
+                    
+
+
+
+                    2️⃣ Why Do We Use ClipRRect With BackdropFilter?
+
+Now this is the important part.
+
+BackdropFilter:
+
+Blurs everything behind it.
+
+BUT — by default it does not limit the blur area.
+
+If you don’t clip it, the blur may:
+
+extend outside the card
+
+blur more area than expected
+
+ignore the rounded corners
+
+So we wrap it in ClipRRect to say:
+
+"Only blur inside this rounded rectangle area."
+
+
+
+
+
+
+ // Y forget it everytime :
+  // weather forecast card
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Text("Weather Forecast",
+              style : TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+              )
+              ), 
+
+      // Note : Just start using align , to align any text on the left , right or center
+
+
+
+
+
+
+      Pattern to remember :
+       body : Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Note : So whenever u have the pattern of a screen where everything starts from left ,
+            so u can use this .
+
+
+
+
+            Serious shit :
+            learn about uri and url and this uri.parse.
+
+
+
+
+            V. imp note :
+            build function should be kept away from the asynchronous stuff.
+
+
+
+            ERRORS : 401 → You’re not allowed in (login missing or wrong).
+           (it is to tell if it is a bad request)
+404 → The page/resource doesn’t exist.
+
+
+
+Understand what is the meaning of checking status code 200 
+status code 401 is yaa know shit nd all
+
+
+
+
+Diff. bw uri and url
+
+
+
+
+
+q=London,uk&APPID=3f8e05de17e5913c451f3575d9d3aaab 
+(this is the half part of api , after the question mark , it is used to u know
+   , like u can change it.
+)
+
+
+
+
+
+
+
+
+
+1️⃣ What is an .env file?
+
+An .env file (environment file) is a file used to store environment variables.
+
+These are configuration values that your app needs but should not be hard-coded inside the source code.
+
+Example .env file:
+
+API_KEY=3f8e05de17e5913c451f3575d9d3aaab
+BASE_URL=https://api.openweathermap.org
+
+
+Instead of writing these values directly in your code, you read them from this file.
+
+3️⃣ Why .env file solves this
+
+Instead of writing the key inside code:
+
+code → public
+API key → private
+
+
+You store the key in .env.
+
+Then you add .env to .gitignore.
+
+Example .gitignore:
+
+.env
+
+
+Now when you upload your project to GitHub:
+
+Code uploaded
+.env file NOT uploaded
+
+
+
+
+
+Tip : Press command full stop to add any file or to import file
+
+
+Build function needs to be kept away from the asynchronous programming.
+ans : Because the build() function can run many times, and if you put asynchronous code inside it, the API or async task may run repeatedly, causing performance problems.
+
+
+
+
+2️⃣ Why initState() is used
+
+It is used for things that should happen only once when the screen opens.
+
+Common uses:
+
+API calls
+
+initializing variables
+
+starting animations
+
+setting up controllers
+
+loading data
+
+
+
+
+
+stateless W. does not have a initstate , cause stateless widget does not have 
+a state.
+
+
+
+401 = bas request
+404 = page not found
+
+
+
+
+
+1️⃣ What is throw?
+
+throw is used to create and raise an error (exception) in your program.
+
+It basically says:
+
+❗ “Something went wrong here.”
+
+Example:
+
+throw Exception("Failed to load weather data");
+
+
+Meaning:
+
+Program detected a problem
+        ↓
+throw creates an error
+        ↓
+execution stops here
+        ↓
+error must be handled
+
+2️⃣ Why throw is used in Flutter
+
+In Flutter we use throw when:
+
+API request fails
+
+data is invalid
+
+server returns error
+
+something unexpected happens
+
+
+
+
+
+1️⃣ What is a Status Code?
+
+A status code is a number sent by the server to tell whether your API request succeeded or failed.
+Note = we check the status code of 200 , cause 401 is a bad request.
+
+
+
+
+
+Checkout :  (Indicators) - types too.
+LinearProgressIndicator()
+CircularProgressIndicator()
+
+
+
+
+
+
+FutureBuilder
+
+A Flutter widget that builds UI based on the state of an asynchronous Future operation.
+
+Used when fetching API data, database data, or any async task.
+
+Important Properties
+future → async task
+builder → rebuilds UI
+snapshot → contains result of Future
+
+Snapshot Properties
+snapshot.data
+snapshot.error
+snapshot.hasData
+snapshot.hasError
+snapshot.connectionState
+
+Connection States
+State	Meaning
+none -	Future not started
+waiting-	Future running (loading)
+active-	Rare for FutureBuilder
+done	- Future completed
+
+
+
+
+
+2️⃣ Real Examples of Streams
+
+Streams are used for things that update continuously:
+
+Live chat messages 💬
+
+Sensor data 📱
+
+Stock prices 📈
+
+Real-time notifications 🔔
+
+Firebase database updates
+
+
+
+
+
+apne notes : 
+snapshot = it is a class that allows u to handle states in yourr app.
+- a loading state
+- a data state
+- an error state
+
+
+
+
+1️⃣ What snapshot is
+
+In Flutter, the snapshot inside FutureBuilder is an object of type:
+
+AsyncSnapshot
+
+
+It is basically a container that holds the current state of the Future.
+
+It contains:
+
+connection state
+
+returned data
+
+error (if any)
+
+
+
+
+  Future<Map<String , dynamic>> getCurrentWeather() async 
+  ==> Always define the data type of future (a good prac.)
+
+
+
+
+  Imp(Secret) : 
+  So what we do is we store the api key in .env file , cause this file is not pushed to github automatically.
+
+
+
+
+  Only maps and object have the main property not list.
+  why : 
+  Because list is an array (List), and arrays store multiple objects, they do not have properties like main.
+
+Only objects (Maps) have properties like:
+
+main
+weather
+wind
+pressure
+
+
+
+
+Lazy loading : (IMp concept ) - (ListView.builder)
+ListView.builder creates scrollable lists in Flutter by building list items dynamically only when they are visible on the screen.
+
+
+
+
+Renderflow error = yellow lines one
+(learn about this )
+
+
+Epoch = jan. 1 1970 (
+"dt": 1773619200) = these are the miliseconds passed from epocha
+in text = "dt_txt": "2026-03-16 00:00:00"
+
+
+A widget is a UI element used to build a Flutter app’s interface.
+
+
+notes :
+so Listviewbuilder has the tendency to u know take up the entire screen , but we cannot 
+let it take the entire screen , so we restrict(wrap) it with the SizedBox.
+
+
+
+
+
+Note: we use this maxline to restrict the time to appear in single line only.
+  Text(
+              time,
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              maxLines: 1,
+            ),
+
+
+
+              overflow: TextOverflow.ellipsis,(Imp. property or good prac.)
+
+
+
+
+              Shortcut to add Dependancy : 
+              ctrl + shit + p 
+              add dependancy => intl
+
+
+
+              final time = DateTime.parse(hourlyForecast["dt_txt"]);
+DateFormat.Hm().format(time)
+You are basically doing 2 things:
+
+1️⃣ Converting API text → DateTime object
+2️⃣ Formatting DateTime → readable time
+
+
+
+
+setState() tells Flutter:
+“Something changed → rebuild the UI”
+
+
+
+
+
+V. imp thing : 
+so just like scaffold which is there for one 
+screen only , the setstate is for one
+stateful widget only.
