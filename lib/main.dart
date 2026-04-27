@@ -10,7 +10,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext Context){
    return MaterialApp(
-    theme : ThemeData.dark(useMaterial3: true).copyWith(
+    theme : ThemeData.light(useMaterial3: false).copyWith(
     ),
     debugShowCheckedModeBanner: false,
      home : const WeatherScreen(),
