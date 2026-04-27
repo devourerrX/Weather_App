@@ -45,7 +45,7 @@ Love it? Fork it, tweak it, PR it! Ideas for city search, location detection, 7-
 MIT – use it, love it, share it!
 
 ## 👨‍💻 Author
-Built with ❤️ by [Your Name]. Star ⭐ if it sparks joy!
+Built with ❤️ by Tanmay Chhipa. Star ⭐ if it sparks joy!
 
 ---
 
